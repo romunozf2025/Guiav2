@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>México: Guía Final de Naturalización</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FCF9F2; color: #2D3748; }
+        .tab-active { border-bottom: 3px solid #D81E5B; color: #D81E5B; font-weight: 600; }
+        .mexico-gradient { background: linear-gradient(135deg, #006341 0%, #004d32 100%); }
+    </style>
+</head>
+<body>
+
+<header class="mexico-gradient text-white py-10 px-6 shadow-lg">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold mb-2">México: Guía del Aspirante</h1>
+        <p class="text-lg opacity-90">Recurso Integral para el Examen de Conocimientos de la SRE</p>
+    </div>
+</header>
+
+<nav class="sticky top-0 z-50 bg-white border-b shadow-sm overflow-x-auto flex">
+    <button onclick="switchTab('atlas')" id="tab-atlas" class="px-6 py-4 text-sm uppercase tab-active">Atlas 32 Estados</button>
+    <button onclick="switchTab('hist')" id="tab-hist" class="px-6 py-4 text-sm uppercase text-gray-500">Historia</button>
+    <button onclick="switchTab('civ')" id="tab-civ" class="px-6 py-4 text-sm uppercase text-gray-500">Civismo</button>
+    <button onclick="switchTab('plus')" id="tab-plus" class="px-6 py-4 text-sm uppercase text-gray-500">Repaso Extra</button>
+</nav>
+
+<main class="max-w-6xl mx-auto p-6 min-h-screen">
+
+    <!-- ATLAS DE ESTADOS -->
+    <section id="content-atlas" class="space-y-6">
+        <div class="bg-white p-8 rounded-xl shadow-sm">
+            <h2 class="text-2xl font-bold mb-4">Atlas de Estados y Capitales</h2>
+            <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Buscar estado..." class="w-full p-3 mb-6 border rounded-lg border-gray-300">
+            <div class="overflow-y-auto max-h-[500px]">
+                <table class="w-full text-left" id="statesTable">
+                    <thead class="bg-gray-100">
+                        <tr><th class="p-3">Estado</th><th class="p-3">Capital</th></tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Se llena con JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORIA, CIVISMO, PLUS (Mismos que la versión anterior) -->
+    <section id="content-hist" class="hidden space-y-6"><div class="bg-white p-8 rounded-xl shadow-sm"><h2 class="text-2xl font-bold mb-4">Historia</h2><div class="grid md:grid-cols-2 gap-4"><div class="border-l-4 border-green-600 pl-4"><p class="font-bold">Independencia:</p><p class="text-sm">Hidalgo, Morelos, Josefa Ortiz.</p></div><div class="border-l-4 border-pink-600 pl-4"><p class="font-bold">Revolución:</p><p class="text-sm">Madero, Zapata, Villa, Carranza.</p></div></div></div></section>
+    <section id="content-civ" class="hidden space-y-6"><div class="bg-white p-8 rounded-xl shadow-sm"><h2 class="text-2xl font-bold mb-4">Civismo</h2><p><strong>Art. 40:</strong> México es República representativa, democrática, laica y federal.</p><p class="mt-4"><strong>Organismos:</strong> INE (Elecciones), CNDH (Derechos Humanos), Banxico (Política Monetaria).</p></div></section>
+    <section id="content-plus" class="hidden space-y-6"><div class="bg-white p-8 rounded-xl shadow-sm border-2 border-pink-200"><h2 class="text-2xl font-bold mb-4 text-pink-700">Temas Extra</h2><p>• <strong>Chinampa:</strong> Agricultura antigua.</p><p>• <strong>Criollo:</strong> Español nacido en América.</p><p>• <strong>18/Mar/1938:</strong> Expropiación Petrolera.</p></div></section>
+
+</main>
+
+<script>
+    const data = [
+        {"e": "Aguascalientes", "c": "Aguascalientes"}, {"e": "Baja California", "c": "Mexicali"}, {"e": "Baja California Sur", "c": "La Paz"},
+        {"e": "Campeche", "c": "Campeche"}, {"e": "Chiapas", "c": "Tuxtla Gutiérrez"}, {"e": "Chihuahua", "c": "Chihuahua"},
+        {"e": "Ciudad de México", "c": "Ciudad de México"}, {"e": "Coahuila", "c": "Saltillo"}, {"e": "Colima", "c": "Colima"},
+        {"e": "Durango", "c": "Durango"}, {"e": "Estado de México", "c": "Toluca"}, {"e": "Guanajuato", "c": "Guanajuato"},
+        {"e": "Guerrero", "c": "Chilpancingo"}, {"e": "Hidalgo", "c": "Pachuca"}, {"e": "Jalisco", "c": "Guadalajara"},
+        {"e": "Michoacán", "c": "Morelia"}, {"e": "Morelos", "c": "Cuernavaca"}, {"e": "Nayarit", "c": "Tepic"},
+        {"e": "Nuevo León", "c": "Monterrey"}, {"e": "Oaxaca", "c": "Oaxaca"}, {"e": "Puebla", "c": "Puebla"},
+        {"e": "Querétaro", "c": "Querétaro"}, {"e": "Quintana Roo", "c": "Chetumal"}, {"e": "San Luis Potosí", "c": "San Luis Potosí"},
+        {"e": "Sinaloa", "c": "Culiacán"}, {"e": "Sonora", "c": "Hermosillo"}, {"e": "Tabasco", "c": "Villahermosa"},
+        {"e": "Tamaulipas", "c": "Ciudad Victoria"}, {"e": "Tlaxcala", "c": "Tlaxcala"}, {"e": "Veracruz", "c": "Xalapa"},
+        {"e": "Yucatán", "c": "Mérida"}, {"e": "Zacatecas", "c": "Zacatecas"}
+    ];
+
+    function populateTable() {
+        const body = document.getElementById('tableBody');
+        data.forEach(item => {
+            body.innerHTML += `<tr><td class="p-3 border-b">${item.e}</td><td class="p-3 border-b">${item.c}</td></tr>`;
+        });
+    }
+
+    function searchTable() {
+        let filter = document.getElementById('searchInput').value.toUpperCase();
+        let rows = document.getElementById('tableBody').getElementsByTagName('tr');
+        for (let i = 0; i < rows.length; i++) {
+            let text = rows[i].textContent.toUpperCase();
+            rows[i].style.display = text.indexOf(filter) > -1 ? "" : "none";
+        }
+    }
+
+    function switchTab(id) {
+        document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('tab-active'));
+        document.getElementById('content-' + id).classList.remove('hidden');
+        document.getElementById('tab-' + id).classList.add('tab-active');
+    }
+
+    populateTable();
+</script>
+</body>
+</html>
+
